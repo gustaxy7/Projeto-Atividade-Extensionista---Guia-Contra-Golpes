@@ -17,9 +17,7 @@ se proteger. Inclui:
 - Orientações sobre o que fazer caso caia em um golpe (Pix, MED, boletim de ocorrência)
 - Quiz de 5 perguntas para testar o conhecimento
 
-## Acesse o site
 
-[link do GitHub Pages aqui após ativar]
 
 ## Tecnologias
 
