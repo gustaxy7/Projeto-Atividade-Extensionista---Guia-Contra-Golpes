@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia Anti-Golpe: navegue com segurança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--ink:#10202e;--mute:#52687a;--card:#fff;--line:#e2e8f0;--warn:#ffc83d;--bad:#e0455c;--ok:#1a9166;
+--shadow:0 1px 3px rgba(16,32,46,.06),0 8px 22px -12px rgba(16,32,46,.14);
+--shadow-hi:0 4px 10px rgba(16,32,46,.08),0 18px 34px -14px rgba(16,32,46,.2);
+--h:'Baloo 2',Georgia,serif;--b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090d16;--ink:#eef3f8;--mute:#a7b7c6;--card:#141b29;--line:#263146;--bad:#ff8a9a;--ok:#54e3ad;
+--shadow:0 1px 3px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.6);--shadow-hi:0 6px 16px rgba(0,0,0,.5),0 22px 42px -16px rgba(0,0,0,.65)}}
+:root[data-theme="dark"]{--bg:#090d16;--ink:#eef3f8;--mute:#a7b7c6;--card:#141b29;--line:#263146;--bad:#ff8a9a;--ok:#54e3ad;
+--shadow:0 1px 3px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.6);--shadow-hi:0 6px 16px rgba(0,0,0,.5),0 22px 42px -16px rgba(0,0,0,.65)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--b);transition:background .25s ease}
+main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+h1,h2,h3{font-family:var(--h);line-height:1.18;margin:0}
+h1{font-size:clamp(2rem,7vw,3.1rem);font-weight:700}
+h2{font-size:1.65rem;margin:56px 0 8px;font-weight:700}
+p{margin:8px 0}
+.lead{color:var(--mute);max-width:56ch}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:24px 0 12px;max-width:520px;box-shadow:var(--shadow);transition:box-shadow .25s ease}
+.msg small{color:var(--mute)}
+.msg .t{margin-top:6px}
+.flag{background:var(--warn);color:#10202e;border:0;font:inherit;padding:1px 5px;border-radius:5px;cursor:pointer;text-decoration:underline wavy #c83a3a;transition:box-shadow .25s ease,transform .15s ease}
+.flag:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 45%,transparent);transform:translateY(-1px)}
+.flag[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink);outline:none}
+#why{min-height:4.5em;background:var(--card);border-left:6px solid var(--warn);padding:10px 14px;border-radius:0 14px 14px 0;max-width:520px;box-shadow:var(--shadow)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;box-shadow:var(--shadow);transition:box-shadow .25s ease,transform .18s ease;overflow:hidden}
+details:hover{box-shadow:var(--shadow-hi);transform:translateY(-1px)}
+summary{cursor:pointer;padding:14px 16px;font-family:var(--h);font-weight:600;font-size:1.1rem}
+details>div{padding:0 16px 14px}
+details b{color:var(--bad)}
+.ok{color:var(--ok);font-weight:700}
+ul.chk{list-style:none;padding:0}
+ul.chk li{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:12px 16px;box-shadow:var(--shadow);transition:box-shadow .2s ease,transform .18s ease,border-color .2s ease}
+ul.chk li:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+ul.chk label{display:flex;gap:12px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ok);margin-top:4px}
+#prog{font-weight:700;color:var(--ok)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;transition:box-shadow .2s ease,transform .18s ease,border-color .2s ease}
+.opt:hover:not(:disabled){border-color:var(--ink);box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg));transform:none}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg));transform:none}
+.btn{font:700 1rem var(--h);background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 20px;cursor:pointer;margin-top:10px;transition:box-shadow .2s ease,transform .18s ease;box-shadow:var(--shadow)}
+.btn:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.exp{margin-top:10px;color:var(--mute)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:4px}
+footer{margin-top:56px;color:var(--mute);font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow);transition:box-shadow .2s ease,transform .18s ease}
+.box:hover{box-shadow:var(--shadow-hi);transform:translateY(-1px)}
+.box h3{font-family:var(--h);font-size:1.05rem;margin-bottom:6px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Esse link é golpe? Aprenda a perceber antes de clicar.</h1>
+<p class="lead">Um guia rápido para quem usa internet, WhatsApp e Pix no dia a dia. Toque nas partes destacadas da mensagem abaixo e veja os sinais de alerta.</p>
+
+<div class="msg" aria-label="Exemplo de mensagem suspeita">
+<small>Número desconhecido · hoje</small>
+<div class="t">Oi, aqui é o <button class="flag" data-i="0">Banco Segurança</button>. Detectamos uma compra suspeita no seu cartão. <button class="flag" data-i="1">Responda em 10 minutos</button> ou sua conta será bloqueada. Acesse <button class="flag" data-i="2">bit.ly/banco-seguro-99</button> e confirme o <button class="flag" data-i="3">código que enviamos por SMS</button>.</div>
+</div>
+<div id="why" role="status" aria-live="polite">Toque em um trecho amarelo para ver o que ele tem de errado.</div>
+
+<h2>Os golpes mais comuns</h2>
+<p class="lead">Abra cada um para ver como funciona e como se proteger.</p>
+<details><summary>Falso parente pedindo Pix no WhatsApp</summary><div>
+<p><b>Como funciona:</b> alguém com foto do seu parente e número novo diz que trocou de celular e precisa pagar uma conta urgente.</p>
+<p class="ok">Como evitar: ligue para o número antigo ou faça uma chamada de vídeo antes de pagar qualquer coisa.</p></div></details>
+<details><summary>Falsa central do banco</summary><div>
+<p><b>Como funciona:</b> ligam ou mandam mensagem dizendo que há movimentação estranha e pedem senha, código ou que você "teste" um app.</p>
+<p class="ok">Como evitar: banco de verdade nunca pede senha nem código. Desligue e ligue você mesmo para o número que está no verso do cartão.</p></div></details>
+<details><summary>Phishing: SMS, e-mail e falsas entregas</summary><div>
+<p><b>Como funciona:</b> mensagem sobre encomenda parada, dívida ou prêmio, com link para um site igual ao original, feito para roubar seus dados.</p>
+<p class="ok">Como evitar: não clique. Abra o app ou digite o endereço oficial no navegador.</p></div></details>
+<details><summary>Loja falsa e preço bom demais</summary><div>
+<p><b>Como funciona:</b> anúncio com desconto absurdo leva a um site recém-criado. Você paga e o produto nunca chega.</p>
+<p class="ok">Como evitar: pesquise o nome da loja + "reclamações", desconfie de site só com Pix e compare o preço em outras lojas. O Procon-SP mantém uma lista de sites não recomendados ("Evite Esses Sites") no site oficial.</p></div></details>
+<details><summary>Falsa vaga de emprego</summary><div>
+<p><b>Como funciona:</b> proposta de ganho fácil em casa. Depois pedem taxa, curso ou seus documentos e dados bancários.</p>
+<p class="ok">Como evitar: emprego de verdade não cobra para contratar. Confirme a empresa em canais oficiais.</p></div></details>
+<details><summary>Clonagem de WhatsApp</summary><div>
+<p><b>Como funciona:</b> pedem o código de 6 dígitos que chega por SMS, dizendo ter enviado "por engano". Com ele, assumem sua conta.</p>
+<p class="ok">Como evitar: nunca passe esse código e ative a confirmação em duas etapas do WhatsApp (Configurações &gt; Conta &gt; Confirmação em duas etapas).</p></div></details>
+
+<h2>Seu checklist de proteção</h2>
+<p>Marque o que você já faz. <span id="prog">0 de 6</span></p>
+<ul class="chk" id="chk">
+<li><label><input type="checkbox">Uso senhas diferentes para contas importantes (e-mail, banco)</label></li>
+<li><label><input type="checkbox">Ativei a verificação em duas etapas no e-mail e no WhatsApp</label></li>
+<li><label><input type="checkbox">Não passo códigos recebidos por SMS para ninguém</label></li>
+<li><label><input type="checkbox">Confiro o endereço do site antes de digitar dados</label></li>
+<li><label><input type="checkbox">Mantenho celular e aplicativos atualizados</label></li>
+<li><label><input type="checkbox">Desconfio de qualquer mensagem com urgência ou prêmio</label></li>
+</ul>
+
+<h2>Caiu num golpe? O que fazer</h2>
+<p>Aja rápido: quanto antes você avisar o banco, maior a chance de o dinheiro ainda estar disponível para bloqueio.</p>
+
+<div class="box">
+<h3>1. Avise o banco e peça o MED</h3>
+<p>Ligue para o seu banco (app ou telefone oficial, nunca um número recebido por mensagem) e peça o bloqueio e a abertura do <b>Mecanismo Especial de Devolução (MED)</b>, criado pelo Banco Central para tentar recuperar valores enviados por Pix em casos de golpe. Quem foi vítima e fez o Pix tem até <b>80 dias</b> a partir da transferência para pedir o MED — mas o sucesso não é garantido, porque o dinheiro precisa ainda estar na conta do golpista.</p>
+</div>
+
+<div class="box">
+<h3>2. Cuidado com o golpe do "Pix errado"</h3>
+<p>Se alguém disser que te enviou um Pix "por engano" e pedir a devolução, não devolva direto. Primeiro confira no extrato se o valor realmente entrou na sua conta e faça a devolução pelo próprio aplicativo do banco (opção "devolver Pix"), nunca por uma transferência avulsa para outra conta. Golpistas usam esse pedido para receber o dinheiro duas vezes: da vítima e do banco.</p>
+</div>
+
+<div class="box">
+<h3>3. Troque senhas, registre e denuncie</h3>
+<p>Troque as senhas afetadas e ative a verificação em duas etapas onde ainda não tiver. Registre um boletim de ocorrência (muitos estados têm delegacia virtual) — isso ajuda tanto o banco quanto a polícia a investigar. Guarde prints de conversas, comprovantes e do extrato.</p>
+<p>Para golpes em nome de empresas ou órgãos públicos (falso Procon, falso banco etc.), você também pode registrar reclamação no <a href="https://www.consumidor.gov.br" target="_blank" rel="noopener">consumidor.gov.br</a>. Para denunciar conteúdo criminoso (fraudes, discurso de ódio, abuso), use a Central Nacional de Denúncias da SaferNet em <a href="https://www.denunciar.org.br" target="_blank" rel="noopener">denunciar.org.br</a>.</p>
+</div>
+
+<h2>Teste seus conhecimentos</h2>
+<div class="q" id="quiz"></div>
+
+<footer>Guia educativo e gratuito sobre segurança digital na internet.</footer>
+</main>
+<script>
+const why=["Bancos não se identificam de forma genérica. O nome vago e o número desconhecido são sinal de alerta.","Urgência é a arma do golpista: ele quer que você aja sem pensar.","Links encurtados escondem o destino real. O banco usa apenas seu endereço oficial.","Esse código dá acesso à sua conta. Nenhum banco verdadeiro pede que você o informe."];
+document.querySelectorAll('.flag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.flag').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.getElementById('why').textContent=why[b.dataset.i]});
+const boxes=document.querySelectorAll('#chk input');
+boxes.forEach(c=>c.onchange=()=>{document.getElementById('prog').textContent=[...boxes].filter(x=>x.checked).length+' de '+boxes.length});
+const Q=[
+{q:"Você recebe um SMS dizendo que sua encomenda está parada e pede para clicar num link. O que fazer?",o:["Clicar e pagar a taxa rapidinho","Abrir o site ou app oficial da transportadora por conta própria","Responder o SMS pedindo mais informações"],a:1,e:"Nunca use o link recebido. Acesse o canal oficial digitando o endereço ou abrindo o app."},
+{q:"Alguém do 'suporte do WhatsApp' pede o código de 6 dígitos que chegou por SMS. Você...",o:["Passa, pois é do suporte","Não passa a ninguém, nunca","Passa só se a pessoa parecer educada"],a:1,e:"Esse código é a chave da sua conta. O WhatsApp não pede que você o informe."},
+{q:"Um site vende um celular novo por 70% menos e só aceita Pix. É seguro?",o:["Sim, é promoção","Provavelmente golpe: pesquise a loja antes","Sim, se o site tiver fotos bonitas"],a:1,e:"Preço muito abaixo do mercado e pagamento só por Pix são sinais clássicos de loja falsa."},
+{q:"Seu 'filho' manda mensagem de número novo pedindo Pix urgente. Melhor atitude?",o:["Fazer o Pix e perguntar depois","Ligar para o número antigo dele antes de pagar","Pedir que mande foto"],a:1,e:"Foto pode ser copiada. Confirme por ligação ou vídeo antes de transferir."},
+{q:"Alguém diz que te enviou um Pix 'por engano' e pede a devolução. O que fazer?",o:["Devolver na hora para a chave que a pessoa mandar","Conferir no extrato e devolver só pela opção 'devolver Pix' do próprio banco","Ignorar sempre, mesmo se o valor realmente caiu"],a:1,e:"Golpistas pedem devolução por fora para receber o dinheiro duas vezes. A devolução segura é pela função do próprio app do banco."}];
+let i=0,s=0;const qz=document.getElementById('quiz');
+function show(){if(i>=Q.length){qz.innerHTML='<h3>Você acertou '+s+' de '+Q.length+'</h3><p>'+(s>=4?'Excelente! Compartilhe este guia com quem você conhece.':'Boa tentativa! Releia os golpes acima e tente de novo.')+'</p><button class="btn" id="rs">Refazer o quiz</button>';document.getElementById('rs').onclick=()=>{i=0;s=0;show()};return}
+const c=Q[i];qz.innerHTML='<p><b>Pergunta '+(i+1)+' de '+Q.length+'</b></p><h3>'+c.q+'</h3>'+c.o.map((t,k)=>'<button class="opt" data-k="'+k+'">'+t+'</button>').join('')+'<div class="exp" id="ex" aria-live="polite"></div>';
+qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===c.a)s++;qz.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===c.a)x.classList.add('right')});if(k!==c.a)b.classList.add('wrong');document.getElementById('ex').innerHTML=c.e+'<br><button class="btn" id="nx">'+(i===Q.length-1?'Ver resultado':'Próxima pergunta')+'</button>';document.getElementById('nx').onclick=()=>{i++;show()}})}
+show();
+</script>
+</body>
+</html>
